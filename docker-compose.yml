@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  eda-api:
+    build: .
+    container_name: eda-agent
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
